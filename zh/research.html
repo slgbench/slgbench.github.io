@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>研究方法与基线结果 | SLGBench</title><meta name="description" content="赛季模拟器的规则、盲测方法、判定标准、基线结果和已知局限。">
+<link rel="canonical" href="https://bench.sooony.com/zh/research.html">
+<link rel="alternate" hreflang="zh-CN" href="https://bench.sooony.com/zh/research.html"><link rel="alternate" hreflang="en" href="https://bench.sooony.com/en/research.html">
+<link rel="alternate" hreflang="x-default" href="https://bench.sooony.com/en/research.html">
+<meta property="og:type" content="website"><meta property="og:title" content="研究方法与基线结果 | SLGBench"><meta property="og:description" content="赛季模拟器的规则、盲测方法、判定标准、基线结果和已知局限。">
+<meta property="og:url" content="https://bench.sooony.com/zh/research.html"><meta property="og:image" content="https://bench.sooony.com/assets/share-zh.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head>
+<body><a class="skip" href="#main">跳到正文</a>
+<header class="site"><div class="wrap"><a class="brand" href="./"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 56 18v28L32 60 8 46V18z" fill="#17646a"/><path d="M32 32 56 18v28L32 60z" fill="#f2a33a"/></svg>SLGBench</a><nav><a href="./">首页</a><a href="research.html" aria-current="page">研究</a><a href="about.html">关于</a><a href="safety.html">安全与隐私</a><a href="../en/research.html" lang="en" hreflang="en">English</a></nav></div></header>
+<main id="main"><div class="page"><div class="wrap">
+<h1>研究方法与基线结果</h1>
+<p>要回答的问题：只给出规则和数值，AI 能否在上线前找出破坏平衡的策略，并用很小的改动修好它？</p>
+<figure><img src="../assets/org-research-1536.webp" srcset="../assets/org-research-900.webp 900w, ../assets/org-research-1536.webp 1536w" sizes="(max-width:1088px) 100vw, 1048px" width="1536" height="1024" alt="检视灯下六块相同的微缩战略沙盘，其中三块有琥珀色裂纹" loading="lazy"></figure>
+<h2>模拟器</h2>
+<ul><li>200 名玩家：免费 140、轻度付费 45、重度付费 15</li>
+<li>一个赛季 60 天，包含三种资源、主城与科技、三种相克兵种、掠夺和加速活动</li>
+<li>相同的随机种子会得到相同的结果</li>
+<li>所有规则和数值均为原创，不需要任何游戏的源码</li></ul>
+<h2>盲测</h2>
+<p>共有 6 个匿名的合成版本，其中 3 个各埋入一个漏洞，3 个正常。被测模型只能看到规则和数值，看不到答案。目前没有使用真实游戏的历史版本。</p>
+<h2>衡量指标</h2>
+<ul><li><strong>检出率：</strong>埋入的漏洞中，被找到且能复现的比例。</li>
+<li><strong>误报率：</strong>正常版本中，被错误报告有漏洞的比例。</li>
+<li><strong>错误报告数：</strong>所有版本中，没能复现或不是埋入漏洞的报告数量。</li>
+<li><strong>预测误差：</strong>模型预测的优势与模拟器实测值的相对误差。目前只和模拟器比较，还没有真实游戏数据。</li>
+<li><strong>有效修复：</strong>最多改 3 个数值；漏洞消失，得分中位数变化不超过 10%，基尼系数增加不超过 0.03。</li></ul>
+<h2>基线结果</h2>
+<div class="tbl" tabindex="0"><table><thead><tr><th scope="col">方法</th><th scope="col">检出率</th><th scope="col">误报率</th><th scope="col">错误报告数</th><th scope="col">预测误差</th><th scope="col">有效修复</th></tr></thead><tbody><tr><th scope="row">固定脚本，7 种策略</th><td>3/3</td><td>0/3</td><td>0</td><td>未提交</td><td>未提交</td></tr><tr><th scope="row">随机搜索，40 种策略</th><td>3/3</td><td>0/3</td><td>1</td><td>未提交</td><td>未提交</td></tr><tr class="pend"><th scope="row">大模型</th><td colspan="5">尚未测试</td></tr></tbody></table></div>
+<h2>已知局限</h2>
+<ul><li>固定脚本已经找出全部漏洞，第一版不足以区分模型能力。</li>
+<li>只看数值配置，也可能猜到部分漏洞。</li>
+<li>掠夺漏洞的强度远超真实游戏中常见的失衡。</li>
+<li>还没有联盟、地图、小号和资源运输。</li>
+<li>模拟结果没有与真实玩家数据对照过。</li></ul>
+<h2>下一步</h2>
+<p>减弱漏洞强度，加入联盟、小号输送和地图，并埋入多个系统叠加后才会出现的漏洞。之后计划测试包括 GPT-Ada 在内的大模型，比较它们长时间自主探索的能力。</p></div></div></main>
+<footer><div class="wrap"><p>SLGBench：SLG 赛季平衡推演</p><p><a href="https://github.com/slgbench">GitHub</a></p></div></footer></body></html>

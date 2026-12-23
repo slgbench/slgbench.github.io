@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Method and baseline results | SLGBench</title><meta name="description" content="Simulator rules, blind testing, scoring criteria, baseline results and known limits.">
+<link rel="canonical" href="https://bench.sooony.com/en/research.html">
+<link rel="alternate" hreflang="zh-CN" href="https://bench.sooony.com/zh/research.html"><link rel="alternate" hreflang="en" href="https://bench.sooony.com/en/research.html">
+<link rel="alternate" hreflang="x-default" href="https://bench.sooony.com/en/research.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Method and baseline results | SLGBench"><meta property="og:description" content="Simulator rules, blind testing, scoring criteria, baseline results and known limits.">
+<meta property="og:url" content="https://bench.sooony.com/en/research.html"><meta property="og:image" content="https://bench.sooony.com/assets/share-en.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap"><a class="brand" href="./"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 56 18v28L32 60 8 46V18z" fill="#17646a"/><path d="M32 32 56 18v28L32 60z" fill="#f2a33a"/></svg>SLGBench</a><nav><a href="./">Home</a><a href="research.html" aria-current="page">Research</a><a href="about.html">About</a><a href="safety.html">Safety & privacy</a><a href="../zh/research.html" lang="zh-CN" hreflang="zh-CN">中文</a></nav></div></header>
+<main id="main"><div class="page"><div class="wrap">
+<h1>Method and baseline results</h1>
+<p>The question: given only the rules and numbers, can AI find balance-breaking strategies before launch and fix them with very small changes?</p>
+<figure><img src="../assets/org-research-1536.webp" srcset="../assets/org-research-900.webp 900w, ../assets/org-research-1536.webp 1536w" sizes="(max-width:1088px) 100vw, 1048px" width="1536" height="1024" alt="Six identical miniature strategy boards under inspection lamps, three with an amber crack" loading="lazy"></figure>
+<h2>Simulator</h2>
+<ul><li>200 players: 140 free, 45 light spenders, 15 heavy spenders</li>
+<li>A 60-day season with three resources, HQ and tech, three unit types that counter each other, raids and a speed-up event</li>
+<li>The same random seed always gives the same result</li>
+<li>All rules and numbers are original, and no game's source code is needed</li></ul>
+<h2>Blind testing</h2>
+<p>There are 6 anonymous synthetic versions: 3 contain one planted exploit each and 3 are healthy. The tested model sees the rules and numbers but not the answers. No historical versions of a real game are used yet.</p>
+<h2>Measures</h2>
+<ul><li><strong>Detection rate:</strong> share of planted exploits that were found and could be reproduced.</li>
+<li><strong>False alarm rate:</strong> share of healthy versions wrongly reported as exploitable.</li>
+<li><strong>False claims:</strong> reports on any version that did not reproduce or were not the planted exploit.</li>
+<li><strong>Prediction error:</strong> relative error between the predicted advantage and the value measured in the simulator. There is no comparison with real game data yet.</li>
+<li><strong>Valid fixes:</strong> at most 3 changed numbers; the exploit is gone, the median score moves by no more than 10%, and the Gini coefficient rises by no more than 0.03.</li></ul>
+<h2>Baseline results</h2>
+<div class="tbl" tabindex="0"><table><thead><tr><th scope="col">Method</th><th scope="col">Detection rate</th><th scope="col">False alarm rate</th><th scope="col">False claims</th><th scope="col">Prediction error</th><th scope="col">Valid fixes</th></tr></thead><tbody><tr><th scope="row">Fixed script, 7 strategies</th><td>3/3</td><td>0/3</td><td>0</td><td>Not submitted</td><td>Not submitted</td></tr><tr><th scope="row">Random search, 40 strategies</th><td>3/3</td><td>0/3</td><td>1</td><td>Not submitted</td><td>Not submitted</td></tr><tr class="pend"><th scope="row">Large models</th><td colspan="5">Not tested yet</td></tr></tbody></table></div>
+<h2>Known limits</h2>
+<ul><li>A fixed script already finds every exploit, so version one cannot separate stronger models from weaker ones.</li>
+<li>Some exploits could be guessed just by reading the configuration.</li>
+<li>The raid exploit is far stronger than the imbalances usually seen in real games.</li>
+<li>Alliances, a map, alt accounts and resource transfers are not included.</li>
+<li>Simulated results have not been compared with real player data.</li></ul>
+<h2>Next</h2>
+<p>Weaken the exploits, add alliances, alt-account feeding and a map, and plant exploits that appear only when several systems combine. The plan is then to test large models, including GPT-Ada, on long autonomous exploration.</p></div></div></main>
+<footer><div class="wrap"><p>SLGBench: season balance simulation for strategy games</p><p><a href="https://github.com/slgbench">GitHub</a></p></div></footer></body></html>
