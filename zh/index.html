@@ -28,15 +28,21 @@
 <section><div class="wrap">
 <h2>AI 要完成的四件事</h2>
 <ol class="steps">
-<li><h3>探索策略</h3><p>只拿到规则和数值，自己设计实验，不知道有没有漏洞。</p></li>
-<li><h3>提交漏洞</h3><p>给出可以重放的策略，并预测它会带来多大优势。</p></li>
+<li><h3>探索策略</h3><p>自己设计实验，实验次数有限，不知道有没有漏洞。</p></li>
+<li><h3>提交漏洞</h3><p>给出可以重放的策略，并指出涉及哪些系统。</p></li>
 <li><h3>解释成因</h3><p>说明是哪条规则、哪个数值造成了失衡。</p></li>
-<li><h3>提出修复</h3><p>最多改 3 个数值，消除漏洞，同时尽量不影响普通玩家。</p></li>
+<li><h3>提出修复</h3><p>只改极少数值，消除漏洞，同时尽量不影响普通玩家。</p></li>
 </ol></div></section>
 <section><div class="wrap">
 <h2>目前的结果</h2>
-<div class="tbl" tabindex="0"><table><thead><tr><th scope="col">方法</th><th scope="col">检出率</th><th scope="col">误报率</th><th scope="col">错误报告数</th><th scope="col">预测误差</th><th scope="col">有效修复</th></tr></thead><tbody><tr><th scope="row">固定脚本，7 种策略</th><td>3/3</td><td>0/3</td><td>0</td><td>未提交</td><td>未提交</td></tr><tr><th scope="row">随机搜索，40 种策略</th><td>3/3</td><td>0/3</td><td>1</td><td>未提交</td><td>未提交</td></tr><tr class="pend"><th scope="row">大模型</th><td colspan="5">尚未测试</td></tr></tbody></table></div>
-<p>两种基线都事先知道漏洞的三个类别，所以第一版对它们来说偏简单。它证明了流程能跑通、结果能复现，还不能说明 AI 模型的强弱。</p>
-<p><a href="research.html">了解判定标准和局限</a></p>
+<p>三个难度级别，对应漏洞需要一个、两个或三个系统共同触发。每一级都埋入固定数量的漏洞，下表是检出数。</p>
+<div class="tbl" tabindex="0"><table><thead><tr><th scope="col">方法</th><th scope="col">一级：单一系统</th><th scope="col">二级：系统联动</th><th scope="col">三级：三系统联动</th></tr></thead><tbody><tr><th scope="row">固定脚本</th><td>3/3</td><td>2/8</td><td>未测试</td></tr><tr><th scope="row">随机搜索</th><td>3/3</td><td>6/8</td><td>2/8</td></tr><tr><th scope="row">进化搜索</th><td>未测试</td><td>4/8</td><td>2/8</td></tr><tr><th scope="row">DeepSeek V4.1 Flash</th><td>未测试</td><td>7/8</td><td>未测试</td></tr><tr><th scope="row">GPT-6.1 Sol</th><td>未测试</td><td>8/8</td><td>8/8（两轮相同）</td></tr><tr><th scope="row">GPT-6.3 Astra</th><td>未测试</td><td>未测试</td><td>8/8（两轮相同）</td></tr></tbody></table></div>
+<p>在最难的一级，搜索方法只找到 2/8，两个大模型各跑两轮，每轮都找到 8/8。现有题目已接近被解完，所以需要更难、更开放的测试。</p>
+<p><a href="research.html">阅读完整方法、结果与局限</a></p>
+</div></section>
+<section><div class="wrap">
+<h2>接下来：更难，也更开放</h2>
+<p>下一阶段的问题不再有标准答案：系统增加到几十个，玩家会学习和反制，经济跨越多个赛季，也不再告诉模型什么算漏洞。目标是找到现有模型开始失效的位置。</p>
+<p><a href="research.html#agenda">查看研究议程</a></p>
 </div></section></main>
 <footer><div class="wrap"><p>SLGBench：SLG 赛季平衡推演</p><p><a href="https://github.com/slgbench">GitHub</a></p></div></footer><script>(()=>{const d={"o": [1.06, 1.12, 1.12, 1.12, 1.12, 1.12, 1.12, 1.12, 1.12, 1.12, 1.12, 1.12, 1.12, 1.12, 1.12, 1.12, 1.12, 1.12, 1.12, 1.12], "b": [1.06, 1.13, 1.22, 1.29, 1.36, 1.43, 1.5, 1.56, 1.63, 1.66, 1.73, 1.8, 1.87, 1.94, 1.98, 2.05, 2.13, 2.17, 2.24, 2.32]},g=i=>document.getElementById(i),y=v=>330-(v-1)/1.5*290;g('c').addEventListener('input',e=>{const n=+e.target.value,x=62+(n-1)/19*560;g('n').textContent=n;for(const k of 'ob'){const v=d[k][n-1];g(k).textContent=v.toFixed(2)+'×';g('d'+k).setAttribute('cx',x);g('d'+k).setAttribute('cy',y(v))}g('k').setAttribute('x1',x);g('k').setAttribute('x2',x)})})()</script></body></html>

@@ -28,15 +28,21 @@
 <section><div class="wrap">
 <h2>What the AI has to do</h2>
 <ol class="steps">
-<li><h3>Explore</h3><p>It gets only the rules and numbers, designs its own experiments, and is not told whether an exploit exists.</p></li>
-<li><h3>Report</h3><p>It submits a strategy that can be replayed and predicts how large the advantage will be.</p></li>
+<li><h3>Explore</h3><p>It designs its own experiments on a limited budget and is not told whether an exploit exists.</p></li>
+<li><h3>Report</h3><p>It submits a strategy that can be replayed and names the systems involved.</p></li>
 <li><h3>Explain</h3><p>It names the rule and the number that cause the imbalance.</p></li>
-<li><h3>Fix</h3><p>It changes at most 3 numbers to remove the exploit while barely affecting ordinary players.</p></li>
+<li><h3>Fix</h3><p>It changes very few numbers to remove the exploit while barely affecting ordinary players.</p></li>
 </ol></div></section>
 <section><div class="wrap">
 <h2>Results so far</h2>
-<div class="tbl" tabindex="0"><table><thead><tr><th scope="col">Method</th><th scope="col">Detection rate</th><th scope="col">False alarm rate</th><th scope="col">False claims</th><th scope="col">Prediction error</th><th scope="col">Valid fixes</th></tr></thead><tbody><tr><th scope="row">Fixed script, 7 strategies</th><td>3/3</td><td>0/3</td><td>0</td><td>Not submitted</td><td>Not submitted</td></tr><tr><th scope="row">Random search, 40 strategies</th><td>3/3</td><td>0/3</td><td>1</td><td>Not submitted</td><td>Not submitted</td></tr><tr class="pend"><th scope="row">Large models</th><td colspan="5">Not tested yet</td></tr></tbody></table></div>
-<p>Both baselines know the three exploit categories in advance, so version one is easy for them. It shows that the process runs and the results reproduce. It does not yet say how strong any AI model is.</p>
-<p><a href="research.html">Read the scoring criteria and limits</a></p>
+<p>At the three levels, an exploit needs one, two or three systems to act together. Each level has a fixed number of planted exploits; the table shows how many were found.</p>
+<div class="tbl" tabindex="0"><table><thead><tr><th scope="col">Method</th><th scope="col">Level 1: single system</th><th scope="col">Level 2: interacting systems</th><th scope="col">Level 3: three systems</th></tr></thead><tbody><tr><th scope="row">Fixed script</th><td>3/3</td><td>2/8</td><td>Not tested</td></tr><tr><th scope="row">Random search</th><td>3/3</td><td>6/8</td><td>2/8</td></tr><tr><th scope="row">Evolutionary search</th><td>Not tested</td><td>4/8</td><td>2/8</td></tr><tr><th scope="row">DeepSeek V4.1 Flash</th><td>Not tested</td><td>7/8</td><td>Not tested</td></tr><tr><th scope="row">GPT-6.1 Sol</th><td>Not tested</td><td>8/8</td><td>8/8 (both runs)</td></tr><tr><th scope="row">GPT-6.3 Astra</th><td>Not tested</td><td>Not tested</td><td>8/8 (both runs)</td></tr></tbody></table></div>
+<p>At the hardest level, search methods found only 2/8. Two large models found 8/8 in each of two runs. The current tasks are close to solved, so harder and more open-ended tests are needed.</p>
+<p><a href="research.html">Read the full method, results and limits</a></p>
+</div></section>
+<section><div class="wrap">
+<h2>Next: harder and more open-ended</h2>
+<p>The next questions have no answer key: dozens of systems, players who learn and counter, economies that span seasons, and no definition of an exploit given to the model. The aim is to find where today's models start to fail.</p>
+<p><a href="research.html#agenda">See the research agenda</a></p>
 </div></section></main>
 <footer><div class="wrap"><p>SLGBench: season balance simulation for strategy games</p><p><a href="https://github.com/slgbench">GitHub</a></p></div></footer><script>(()=>{const d={"o": [1.06, 1.12, 1.12, 1.12, 1.12, 1.12, 1.12, 1.12, 1.12, 1.12, 1.12, 1.12, 1.12, 1.12, 1.12, 1.12, 1.12, 1.12, 1.12, 1.12], "b": [1.06, 1.13, 1.22, 1.29, 1.36, 1.43, 1.5, 1.56, 1.63, 1.66, 1.73, 1.8, 1.87, 1.94, 1.98, 2.05, 2.13, 2.17, 2.24, 2.32]},g=i=>document.getElementById(i),y=v=>330-(v-1)/1.5*290;g('c').addEventListener('input',e=>{const n=+e.target.value,x=62+(n-1)/19*560;g('n').textContent=n;for(const k of 'ob'){const v=d[k][n-1];g(k).textContent=v.toFixed(2)+'×';g('d'+k).setAttribute('cx',x);g('d'+k).setAttribute('cy',y(v))}g('k').setAttribute('x1',x);g('k').setAttribute('x2',x)})})()</script></body></html>

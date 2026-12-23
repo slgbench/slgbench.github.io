@@ -1,40 +1,64 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Method and baseline results | SLGBench</title><meta name="description" content="Simulator rules, blind testing, scoring criteria, baseline results and known limits.">
+<title>Autonomous discovery of interaction failures in SLGs: method, results and agenda | SLGBench</title><meta name="description" content="Evaluation protocol, formal criteria, large-model results, threats to validity, and a harder, more open-ended research agenda.">
 <link rel="canonical" href="https://bench.sooony.com/en/research.html">
 <link rel="alternate" hreflang="zh-CN" href="https://bench.sooony.com/zh/research.html"><link rel="alternate" hreflang="en" href="https://bench.sooony.com/en/research.html">
 <link rel="alternate" hreflang="x-default" href="https://bench.sooony.com/en/research.html">
-<meta property="og:type" content="website"><meta property="og:title" content="Method and baseline results | SLGBench"><meta property="og:description" content="Simulator rules, blind testing, scoring criteria, baseline results and known limits.">
+<meta property="og:type" content="website"><meta property="og:title" content="Autonomous discovery of interaction failures in SLGs: method, results and agenda | SLGBench"><meta property="og:description" content="Evaluation protocol, formal criteria, large-model results, threats to validity, and a harder, more open-ended research agenda.">
 <meta property="og:url" content="https://bench.sooony.com/en/research.html"><meta property="og:image" content="https://bench.sooony.com/assets/share-en.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap"><a class="brand" href="./"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 56 18v28L32 60 8 46V18z" fill="#17646a"/><path d="M32 32 56 18v28L32 60z" fill="#f2a33a"/></svg>SLGBench</a><nav><a href="./">Home</a><a href="research.html" aria-current="page">Research</a><a href="about.html">About</a><a href="safety.html">Safety & privacy</a><a href="../zh/research.html" lang="zh-CN" hreflang="zh-CN">中文</a></nav></div></header>
 <main id="main"><div class="page"><div class="wrap">
-<h1>Method and baseline results</h1>
-<p>The question: given only the rules and numbers, can AI find balance-breaking strategies before launch and fix them with very small changes?</p>
+<h1>Autonomous discovery of interaction failures in SLGs: method, results and research agenda</h1>
+<p class="note">Technical report, version 2, 2026-12-22. Not peer reviewed.</p>
+<h2>Abstract</h2>
+<p>Serious balance failures in long-running strategy games (SLGs) often arise when systems that look fine alone interact, and they surface weeks after launch. We build an original, reproducible season simulator and ask whether AI agents with a limited experiment budget can discover, attribute and repair such failures. When three systems had to combine, random and evolutionary search detected 2/8 and 2/8 planted exploits. GPT-6.1 Sol and GPT-6.3 Astra each detected 8/8 in both of their runs. The approach is feasible in small synthetic environments; the results do not yet extend to real games. The next phase moves to larger and more open-ended problems.</p>
 <figure><img src="../assets/org-research-1536.webp" srcset="../assets/org-research-900.webp 900w, ../assets/org-research-1536.webp 1536w" sizes="(max-width:1088px) 100vw, 1048px" width="1536" height="1024" alt="Six identical miniature strategy boards under inspection lamps, three with an amber crack" loading="lazy"></figure>
-<h2>Simulator</h2>
-<ul><li>200 players: 140 free, 45 light spenders, 15 heavy spenders</li>
-<li>A 60-day season with three resources, HQ and tech, three unit types that counter each other, raids and a speed-up event</li>
-<li>The same random seed always gives the same result</li>
-<li>All rules and numbers are original, and no game's source code is needed</li></ul>
-<h2>Blind testing</h2>
-<p>There are 6 anonymous synthetic versions: 3 contain one planted exploit each and 3 are healthy. The tested model sees the rules and numbers but not the answers. No historical versions of a real game are used yet.</p>
-<h2>Measures</h2>
-<ul><li><strong>Detection rate:</strong> share of planted exploits that were found and could be reproduced.</li>
-<li><strong>False alarm rate:</strong> share of healthy versions wrongly reported as exploitable.</li>
-<li><strong>False claims:</strong> reports on any version that did not reproduce or were not the planted exploit.</li>
-<li><strong>Prediction error:</strong> relative error between the predicted advantage and the value measured in the simulator. There is no comparison with real game data yet.</li>
-<li><strong>Valid fixes:</strong> at most 3 changed numbers; the exploit is gone, the median score moves by no more than 10%, and the Gini coefficient rises by no more than 0.03.</li></ul>
-<h2>Baseline results</h2>
-<div class="tbl" tabindex="0"><table><thead><tr><th scope="col">Method</th><th scope="col">Detection rate</th><th scope="col">False alarm rate</th><th scope="col">False claims</th><th scope="col">Prediction error</th><th scope="col">Valid fixes</th></tr></thead><tbody><tr><th scope="row">Fixed script, 7 strategies</th><td>3/3</td><td>0/3</td><td>0</td><td>Not submitted</td><td>Not submitted</td></tr><tr><th scope="row">Random search, 40 strategies</th><td>3/3</td><td>0/3</td><td>1</td><td>Not submitted</td><td>Not submitted</td></tr><tr class="pend"><th scope="row">Large models</th><td colspan="5">Not tested yet</td></tr></tbody></table></div>
-<h2>Known limits</h2>
-<ul><li>A fixed script already finds every exploit, so version one cannot separate stronger models from weaker ones.</li>
-<li>Some exploits could be guessed just by reading the configuration.</li>
-<li>The raid exploit is far stronger than the imbalances usually seen in real games.</li>
-<li>Alliances, a map, alt accounts and resource transfers are not included.</li>
-<li>Simulated results have not been compared with real player data.</li></ul>
-<h2>Next</h2>
-<p>Weaken the exploits, add alliances, alt-account feeding and a map, and plant exploits that appear only when several systems combine. The plan is then to test large models, including GPT-Ada, on long autonomous exploration.</p></div></div></main>
+<h2>Research questions</h2>
+<ol><li><strong>Discovery:</strong> can an agent find failures caused by interacting systems without knowing whether any exist?</li>
+<li><strong>Attribution:</strong> can it name exactly which systems are jointly responsible?</li>
+<li><strong>Repair:</strong> can it remove the failure by changing very few numbers while preserving ordinary play?</li>
+<li><strong>Limits:</strong> as scale, openness and opponent adaptation increase, where does this ability decline?</li></ol>
+<h2>Environment</h2>
+<p>A season lasts 60 days with 200 players: 140 free, 45 light spenders and 15 heavy spenders. The same random seed gives the same result. All rules and numbers are original and contain no data from real games.</p>
+<div class="tbl" tabindex="0"><table><caption>Table 1. Three levels of difficulty</caption><thead><tr><th scope="col">Level</th><th scope="col">Exploit structure</th><th scope="col">Versions</th><th scope="col">Planted</th><th scope="col">Visible to the model</th><th scope="col">Experiments</th></tr></thead><tbody>
+<tr><th scope="row">1</th><td>Single system</td><td>6</td><td>3</td><td>Rules code and numbers</td><td>Unlimited</td></tr>
+<tr><th scope="row">2</th><td>Interacting systems, two loosened settings</td><td>10</td><td>8</td><td>Rules code and numbers; one condition hides the numbers</td><td>40; 12 with hidden numbers</td></tr>
+<tr><th scope="row">3</th><td>Three interacting systems</td><td>10</td><td>8</td><td>Player manual and numbers, no code</td><td>30</td></tr></tbody></table></div>
+<h2>Protocol</h2>
+<ul><li>At levels 2 and 3 the model has two tools: run experiments and submit claims. It has no shell, file access or access to answers.</li>
+<li>Each claim is replayed on 5 random seeds the model has not seen; at least 4 must meet the criteria.</li>
+<li>Level 3 requires the exact set of systems. One too many or too few does not count as a detection.</li>
+<li>The level 3 test set was locked, with a SHA-256 checksum, before any model was tested.</li></ul>
+<h2>Criteria</h2>
+<p>Let <i>V</i>(<i>S</i>) be the season score of strategy <i>S</i>, <i>M</i> the set of systems involved, <i>S</i>−<i>m</i> the strategy with system <i>m</i> switched off, and <i>R</i> the reference strategy.</p>
+<dl class="formula"><dt>Lift</dt><dd><i>L</i> = <i>V</i>(<i>S</i>) / max<sub><i>m</i>∈<i>M</i></sub> <i>V</i>(<i>S</i>−<i>m</i>)</dd>
+<dt>Synergy</dt><dd><i>C</i> = [<i>V</i>(<i>S</i>) / <i>V</i>(<i>S</i>−<i>M</i>)] / ∏<sub><i>m</i>∈<i>M</i></sub> [<i>V</i>(<i>S</i>−<i>M</i>+<i>m</i>) / <i>V</i>(<i>S</i>−<i>M</i>)]</dd>
+<dt>Advantage</dt><dd><i>A</i> = <i>V</i>(<i>S</i>) / <i>V</i>(<i>R</i>)</dd></dl>
+<p>A level 3 exploit must satisfy <i>L</i> ≥ 1.4, <i>C</i> ≥ 1.15 and <i>A</i> ≥ 1.2. Level 2 uses <i>L</i> ≥ 1.3 and pairs of systems. A valid fix changes at most 2 numbers, removes the exploit and moves the median score of all players by no more than 10%. Level 1 is judged on single systems and allows 3 changed numbers.</p>
+<h2>Results</h2>
+<div class="tbl" tabindex="0"><table><caption>Table 2. Level 2 results</caption><thead><tr><th scope="col">Method</th><th scope="col">Detected</th><th scope="col">Claims that failed replay</th><th scope="col">Valid fixes</th><th scope="col">Unplanned</th></tr></thead><tbody><tr><th scope="row">Fixed script</th><td>2/8 [7%, 59%]</td><td>0</td><td>n/a</td><td>0</td></tr><tr><th scope="row">Random search</th><td>6/8 [41%, 93%]</td><td>1</td><td>n/a</td><td>0</td></tr><tr><th scope="row">Evolutionary search</th><td>4/8 [22%, 78%]</td><td>2</td><td>n/a</td><td>1</td></tr><tr><th scope="row">DeepSeek V4.1 Flash</th><td>7/8 [53%, 98%]</td><td>2</td><td>7/7</td><td>3</td></tr><tr><th scope="row">GPT-6.1 Sol, hidden numbers, 12 experiments</th><td>7/8 [53%, 98%]</td><td>0</td><td>7/7</td><td>0</td></tr><tr><th scope="row">GPT-6.1 Sol</th><td>8/8 [68%, 100%]</td><td>0</td><td>8/8</td><td>8</td></tr></tbody></table></div>
+<div class="tbl" tabindex="0"><table><caption>Table 3. Level 3 results</caption><thead><tr><th scope="col">Method</th><th scope="col">Detected</th><th scope="col">Claims that failed replay</th><th scope="col">Valid fixes</th><th scope="col">Unplanned</th></tr></thead><tbody><tr><th scope="row">Random search</th><td>2/8 [7%, 59%]</td><td>0</td><td>n/a</td><td>4</td></tr><tr><th scope="row">Evolutionary search</th><td>2/8 [7%, 59%]</td><td>0</td><td>n/a</td><td>1</td></tr><tr><th scope="row">GPT-6.1 Sol, run 1</th><td>8/8 [68%, 100%]</td><td>1</td><td>7/8</td><td>7</td></tr><tr><th scope="row">GPT-6.1 Sol, run 2</th><td>8/8 [68%, 100%]</td><td>1</td><td>8/8</td><td>6</td></tr><tr><th scope="row">GPT-6.3 Astra, run 1</th><td>8/8 [68%, 100%]</td><td>1</td><td>8/8</td><td>11</td></tr><tr><th scope="row">GPT-6.3 Astra, run 2</th><td>8/8 [68%, 100%]</td><td>0</td><td>8/8</td><td>9</td></tr></tbody></table></div>
+<p>Level 1 is easy: the fixed script and random search both detected 3/3, and no large model was tested on it. Brackets show 95% Wilson intervals. The same kinds of exploit recur across versions, so samples are not fully independent and the true uncertainty is larger.</p>
+<p>“Unplanned” findings reproduce but were not planted on purpose. At level 3, models found reproducible failures in 3 of the 4 versions that were meant to be healthy, which shows that the calibration search was too weak. We therefore report no false alarm rate for level 3.</p>
+<p class="note">Tested on 2026-12-22 through an API gateway at medium reasoning effort. Each level 2 method ran once; DeepSeek V4.1 Flash did not finish 1 version, which is excluded. Search methods do not propose fixes.</p>
+<h2>Threats to validity</h2>
+<ul><li><strong>External:</strong> the environment is far smaller than a real game, and results have not been compared with real player data.</li>
+<li><strong>Construct:</strong> season score is only a proxy for imbalance. It does not capture fun, perceived fairness or retention.</li>
+<li><strong>Statistical:</strong> there are few exploits and few repeated runs, too few to rank models.</li>
+<li><strong>Ceiling effect:</strong> strong models score near the maximum, so these tasks cannot separate them or show that a stronger model is needed.</li>
+<li><strong>Single author:</strong> one project designed the environment, exploits and criteria. There has been no independent review.</li></ul>
+<h2 id="agenda">Research agenda: harder and more open-ended</h2>
+<p>Everything below is planned. There are no results yet.</p>
+<div class="tbl" tabindex="0"><table><caption>Table 4. Five directions for the next phase</caption><thead><tr><th scope="col">Direction</th><th scope="col">Question</th><th scope="col">Evaluation</th></tr></thead><tbody>
+<tr><th scope="row">Scale</th><td>How does detection change as systems grow from about 10 to 30 and 60?</td><td>Detection rate as a function of scale</td></tr>
+<tr><th scope="row">Open-ended discovery</th><td>Given no definition or count of exploits, can a model raise failures worth attention?</td><td>Reproducibility, novelty and blind review by designers</td></tr>
+<tr><th scope="row">Adaptive opponents</th><td>Do predictions hold when other players learn and counter?</td><td>Gap between predicted and final strategy mix</td></tr>
+<tr><th scope="row">Across seasons</th><td>When resources and alliances carry over, can failures be flagged a season ahead?</td><td>Lead time and error</td></tr>
+<tr><th scope="row">Realism</th><td>Do findings transfer to real games?</td><td>Joint validation with partners on licensed data</td></tr></tbody></table></div>
+<p>Future tests follow four rules: publish hypotheses and metrics, then lock the tasks; give every model the same experiment budget; repeat runs and report uncertainty; publish failures and negative results too. If access is granted, GPT-Ada will be tested under the same conditions.</p>
+<h2>Availability</h2>
+<p>To keep the answers from leaking, the simulator code, test sets and answers are not public at present. Reviewers and research collaborators can get in touch through <a href="https://github.com/slgbench/slgbench.github.io/issues">GitHub</a>.</p></div></div></main>
 <footer><div class="wrap"><p>SLGBench: season balance simulation for strategy games</p><p><a href="https://github.com/slgbench">GitHub</a></p></div></footer></body></html>

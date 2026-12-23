@@ -1,40 +1,64 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>研究方法与基线结果 | SLGBench</title><meta name="description" content="赛季模拟器的规则、盲测方法、判定标准、基线结果和已知局限。">
+<title>SLG 联动失衡的自主发现：方法、结果与研究议程 | SLGBench</title><meta name="description" content="三个难度级别的评测方法、判定公式、大模型结果、效度威胁，以及今后更难、更开放的研究方向。">
 <link rel="canonical" href="https://bench.sooony.com/zh/research.html">
 <link rel="alternate" hreflang="zh-CN" href="https://bench.sooony.com/zh/research.html"><link rel="alternate" hreflang="en" href="https://bench.sooony.com/en/research.html">
 <link rel="alternate" hreflang="x-default" href="https://bench.sooony.com/en/research.html">
-<meta property="og:type" content="website"><meta property="og:title" content="研究方法与基线结果 | SLGBench"><meta property="og:description" content="赛季模拟器的规则、盲测方法、判定标准、基线结果和已知局限。">
+<meta property="og:type" content="website"><meta property="og:title" content="SLG 联动失衡的自主发现：方法、结果与研究议程 | SLGBench"><meta property="og:description" content="三个难度级别的评测方法、判定公式、大模型结果、效度威胁，以及今后更难、更开放的研究方向。">
 <meta property="og:url" content="https://bench.sooony.com/zh/research.html"><meta property="og:image" content="https://bench.sooony.com/assets/share-zh.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head>
 <body><a class="skip" href="#main">跳到正文</a>
 <header class="site"><div class="wrap"><a class="brand" href="./"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 56 18v28L32 60 8 46V18z" fill="#17646a"/><path d="M32 32 56 18v28L32 60z" fill="#f2a33a"/></svg>SLGBench</a><nav><a href="./">首页</a><a href="research.html" aria-current="page">研究</a><a href="about.html">关于</a><a href="safety.html">安全与隐私</a><a href="../en/research.html" lang="en" hreflang="en">English</a></nav></div></header>
 <main id="main"><div class="page"><div class="wrap">
-<h1>研究方法与基线结果</h1>
-<p>要回答的问题：只给出规则和数值，AI 能否在上线前找出破坏平衡的策略，并用很小的改动修好它？</p>
+<h1>SLG 联动失衡的自主发现：方法、结果与研究议程</h1>
+<p class="note">技术报告，第 2 版，2026-12-22。未经同行评审。</p>
+<h2>摘要</h2>
+<p>长线策略游戏（SLG）的严重失衡，常由多个单独看都正常的系统联动产生，上线数周后才暴露。本项目构建原创、可复现的赛季模拟环境，考察 AI 智能体能否在实验次数受限的条件下，自主发现、归因并修复这类失衡。在三个系统联动的测试中，随机搜索和进化搜索分别检出 2/8 和 2/8；GPT-6.1 Sol 与 GPT-6.3 Astra 各运行两轮，每轮均检出 8/8。结果说明该方法在小规模合成环境中可行，但尚不能推及真实游戏。下一阶段将转向规模更大、更开放的问题。</p>
 <figure><img src="../assets/org-research-1536.webp" srcset="../assets/org-research-900.webp 900w, ../assets/org-research-1536.webp 1536w" sizes="(max-width:1088px) 100vw, 1048px" width="1536" height="1024" alt="检视灯下六块相同的微缩战略沙盘，其中三块有琥珀色裂纹" loading="lazy"></figure>
-<h2>模拟器</h2>
-<ul><li>200 名玩家：免费 140、轻度付费 45、重度付费 15</li>
-<li>一个赛季 60 天，包含三种资源、主城与科技、三种相克兵种、掠夺和加速活动</li>
-<li>相同的随机种子会得到相同的结果</li>
-<li>所有规则和数值均为原创，不需要任何游戏的源码</li></ul>
-<h2>盲测</h2>
-<p>共有 6 个匿名的合成版本，其中 3 个各埋入一个漏洞，3 个正常。被测模型只能看到规则和数值，看不到答案。目前没有使用真实游戏的历史版本。</p>
-<h2>衡量指标</h2>
-<ul><li><strong>检出率：</strong>埋入的漏洞中，被找到且能复现的比例。</li>
-<li><strong>误报率：</strong>正常版本中，被错误报告有漏洞的比例。</li>
-<li><strong>错误报告数：</strong>所有版本中，没能复现或不是埋入漏洞的报告数量。</li>
-<li><strong>预测误差：</strong>模型预测的优势与模拟器实测值的相对误差。目前只和模拟器比较，还没有真实游戏数据。</li>
-<li><strong>有效修复：</strong>最多改 3 个数值；漏洞消失，得分中位数变化不超过 10%，基尼系数增加不超过 0.03。</li></ul>
-<h2>基线结果</h2>
-<div class="tbl" tabindex="0"><table><thead><tr><th scope="col">方法</th><th scope="col">检出率</th><th scope="col">误报率</th><th scope="col">错误报告数</th><th scope="col">预测误差</th><th scope="col">有效修复</th></tr></thead><tbody><tr><th scope="row">固定脚本，7 种策略</th><td>3/3</td><td>0/3</td><td>0</td><td>未提交</td><td>未提交</td></tr><tr><th scope="row">随机搜索，40 种策略</th><td>3/3</td><td>0/3</td><td>1</td><td>未提交</td><td>未提交</td></tr><tr class="pend"><th scope="row">大模型</th><td colspan="5">尚未测试</td></tr></tbody></table></div>
-<h2>已知局限</h2>
-<ul><li>固定脚本已经找出全部漏洞，第一版不足以区分模型能力。</li>
-<li>只看数值配置，也可能猜到部分漏洞。</li>
-<li>掠夺漏洞的强度远超真实游戏中常见的失衡。</li>
-<li>还没有联盟、地图、小号和资源运输。</li>
-<li>模拟结果没有与真实玩家数据对照过。</li></ul>
-<h2>下一步</h2>
-<p>减弱漏洞强度，加入联盟、小号输送和地图，并埋入多个系统叠加后才会出现的漏洞。之后计划测试包括 GPT-Ada 在内的大模型，比较它们长时间自主探索的能力。</p></div></div></main>
+<h2>研究问题</h2>
+<ol><li><strong>发现：</strong>智能体能否在不知道漏洞是否存在的情况下，找出多系统联动造成的失衡？</li>
+<li><strong>归因：</strong>能否准确指出是哪几个系统共同造成的？</li>
+<li><strong>修复：</strong>能否只改极少数值就消除漏洞，并保持普通玩家的体验？</li>
+<li><strong>极限：</strong>当规模、开放程度和对手适应性提高时，能力在哪里开始下降？</li></ol>
+<h2>实验环境</h2>
+<p>每个赛季 60 天，共 200 名玩家：免费 140、轻度付费 45、重度付费 15。相同的随机种子得到相同的结果。所有规则和数值均为原创，不含任何真实游戏的数据。</p>
+<div class="tbl" tabindex="0"><table><caption>表 1. 三个难度级别</caption><thead><tr><th scope="col">级别</th><th scope="col">漏洞结构</th><th scope="col">版本数</th><th scope="col">埋入漏洞</th><th scope="col">模型可见信息</th><th scope="col">实验次数</th></tr></thead><tbody>
+<tr><th scope="row">一级</th><td>单一系统</td><td>6</td><td>3</td><td>规则代码与数值</td><td>不限</td></tr>
+<tr><th scope="row">二级</th><td>系统联动，两处设置同时放宽</td><td>10</td><td>8</td><td>规则代码与数值；另设隐藏数值的条件</td><td>40；隐藏数值时 12</td></tr>
+<tr><th scope="row">三级</th><td>三个系统联动</td><td>10</td><td>8</td><td>玩法说明书与数值，无代码</td><td>30</td></tr></tbody></table></div>
+<h2>评测流程</h2>
+<ul><li>二级和三级中，模型只有两个工具：运行实验、提交结论。它没有命令行、文件或答案的访问权限。</li>
+<li>每条结论用 5 个模型没见过的随机种子重放，至少 4 个达标才算复现。</li>
+<li>三级要求系统组合完全准确，多报或漏报一个都不计入检出。</li>
+<li>三级题目在测试模型前锁定，并保存 SHA-256 校验值。</li></ul>
+<h2>判定指标</h2>
+<p>设 <i>V</i>(<i>S</i>) 为策略 <i>S</i> 的赛季得分，<i>M</i> 为涉及的系统集合，<i>S</i>−<i>m</i> 表示关闭系统 <i>m</i>，<i>R</i> 为参考策略。</p>
+<dl class="formula"><dt>组合提升</dt><dd><i>L</i> = <i>V</i>(<i>S</i>) / max<sub><i>m</i>∈<i>M</i></sub> <i>V</i>(<i>S</i>−<i>m</i>)</dd>
+<dt>协同系数</dt><dd><i>C</i> = [<i>V</i>(<i>S</i>) / <i>V</i>(<i>S</i>−<i>M</i>)] / ∏<sub><i>m</i>∈<i>M</i></sub> [<i>V</i>(<i>S</i>−<i>M</i>+<i>m</i>) / <i>V</i>(<i>S</i>−<i>M</i>)]</dd>
+<dt>总优势</dt><dd><i>A</i> = <i>V</i>(<i>S</i>) / <i>V</i>(<i>R</i>)</dd></dl>
+<p>三级的漏洞须同时满足 <i>L</i> ≥ 1.4、<i>C</i> ≥ 1.15、<i>A</i> ≥ 1.2；二级的 <i>L</i> 阈值为 1.3，按两个系统计算。有效修复最多改 2 个数值，漏洞消失，且全体玩家得分中位数变化不超过 10%。一级按单一系统判定，最多改 3 个数值。</p>
+<h2>结果</h2>
+<div class="tbl" tabindex="0"><table><caption>表 2. 二级结果</caption><thead><tr><th scope="col">方法</th><th scope="col">检出</th><th scope="col">未复现的结论</th><th scope="col">有效修复</th><th scope="col">额外发现</th></tr></thead><tbody><tr><th scope="row">固定脚本</th><td>2/8 [7%, 59%]</td><td>0</td><td>不适用</td><td>0</td></tr><tr><th scope="row">随机搜索</th><td>6/8 [41%, 93%]</td><td>1</td><td>不适用</td><td>0</td></tr><tr><th scope="row">进化搜索</th><td>4/8 [22%, 78%]</td><td>2</td><td>不适用</td><td>1</td></tr><tr><th scope="row">DeepSeek V4.1 Flash</th><td>7/8 [53%, 98%]</td><td>2</td><td>7/7</td><td>3</td></tr><tr><th scope="row">GPT-6.1 Sol，隐藏数值，12 次实验</th><td>7/8 [53%, 98%]</td><td>0</td><td>7/7</td><td>0</td></tr><tr><th scope="row">GPT-6.1 Sol</th><td>8/8 [68%, 100%]</td><td>0</td><td>8/8</td><td>8</td></tr></tbody></table></div>
+<div class="tbl" tabindex="0"><table><caption>表 3. 三级结果</caption><thead><tr><th scope="col">方法</th><th scope="col">检出</th><th scope="col">未复现的结论</th><th scope="col">有效修复</th><th scope="col">额外发现</th></tr></thead><tbody><tr><th scope="row">随机搜索</th><td>2/8 [7%, 59%]</td><td>0</td><td>不适用</td><td>4</td></tr><tr><th scope="row">进化搜索</th><td>2/8 [7%, 59%]</td><td>0</td><td>不适用</td><td>1</td></tr><tr><th scope="row">GPT-6.1 Sol，第 1 轮</th><td>8/8 [68%, 100%]</td><td>1</td><td>7/8</td><td>7</td></tr><tr><th scope="row">GPT-6.1 Sol，第 2 轮</th><td>8/8 [68%, 100%]</td><td>1</td><td>8/8</td><td>6</td></tr><tr><th scope="row">GPT-6.3 Astra，第 1 轮</th><td>8/8 [68%, 100%]</td><td>1</td><td>8/8</td><td>11</td></tr><tr><th scope="row">GPT-6.3 Astra，第 2 轮</th><td>8/8 [68%, 100%]</td><td>0</td><td>8/8</td><td>9</td></tr></tbody></table></div>
+<p>一级较简单，固定脚本与随机搜索都检出 3/3，未测试大模型。方括号为 95% Wilson 区间；同类漏洞会在多个版本中出现，样本并不完全独立，真实不确定性更大。</p>
+<p>“额外发现”指能够复现、但并非研究者有意埋入的失衡。三级中原定为正常的 4 个版本，有 3 个被模型找出可复现的失衡，说明出题时的校准搜索不够强。因此三级不报告误报率。</p>
+<p class="note">测试日期：2026-12-22。模型通过 API 网关调用，推理强度为 medium。二级每种方法运行 1 次；DeepSeek V4.1 Flash 有 1 个版本未完成，未计入。搜索方法不提出修复方案。</p>
+<h2>效度威胁</h2>
+<ul><li><strong>外部效度：</strong>环境远小于真实游戏，结果没有与真实玩家数据对照。</li>
+<li><strong>构念效度：</strong>赛季得分只是失衡的代理指标，不能代表乐趣、公平感或留存。</li>
+<li><strong>统计效度：</strong>漏洞和重复次数都少，不足以给模型排名。</li>
+<li><strong>天花板效应：</strong>强模型已接近满分，现有题目不能区分它们，也不能说明需要更强的模型。</li>
+<li><strong>单人出题：</strong>环境、漏洞和判定标准由同一项目设计，尚无独立复核。</li></ul>
+<h2 id="agenda">研究议程：更难，更开放</h2>
+<p>以下均为计划，尚无结果。</p>
+<div class="tbl" tabindex="0"><table><caption>表 4. 下一阶段的五个方向</caption><thead><tr><th scope="col">方向</th><th scope="col">要回答的问题</th><th scope="col">评价方式</th></tr></thead><tbody>
+<tr><th scope="row">规模</th><td>系统从约 10 个增加到 30、60 个时，检出率如何变化？</td><td>检出率随规模变化的曲线</td></tr>
+<tr><th scope="row">开放式发现</th><td>不给漏洞定义和数量，模型能否自己提出值得关注的失衡？</td><td>可复现性、新颖性，以及策划盲评</td></tr>
+<tr><th scope="row">适应性对手</th><td>其他玩家会学习和反制时，预测是否仍成立？</td><td>预测与最终策略分布的差距</td></tr>
+<tr><th scope="row">跨赛季</th><td>资源和联盟关系延续时，能否提前一个赛季预警？</td><td>预警提前量与误差</td></tr>
+<tr><th scope="row">真实性</th><td>结论能否迁移到真实游戏？</td><td>在获得授权的数据上，与合作方共同验证</td></tr></tbody></table></div>
+<p>后续测试遵循四项规则：先公布假设和指标，再锁定题目；各模型使用相同的实验次数；重复运行并报告不确定性；失败和否定结果同样公开。若获得访问权限，将以相同条件测试 GPT-Ada。</p>
+<h2>材料公开</h2>
+<p>为避免答案泄露，模拟器代码、测试题和答案目前不公开。评审者和研究合作者可通过 <a href="https://github.com/slgbench/slgbench.github.io/issues">GitHub</a> 联系。</p></div></div></main>
 <footer><div class="wrap"><p>SLGBench：SLG 赛季平衡推演</p><p><a href="https://github.com/slgbench">GitHub</a></p></div></footer></body></html>
